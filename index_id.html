@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kebijakan Privasi – Finara Pengelola Keuangan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ── Reset & base ─────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0b0c10;
+        --bg2: #111318;
+        --surface: #17191f;
+        --card: #1d1f27;
+        --border: #272a34;
+        --border2: #31343f;
+        --accent: #6c63ff;
+        --accent-lo: rgba(108, 99, 255, 0.12);
+        --accent-md: rgba(108, 99, 255, 0.28);
+        --green: #3dd68c;
+        --green-lo: rgba(61, 214, 140, 0.1);
+        --gold: #f5c842;
+        --gold-lo: rgba(245, 200, 66, 0.1);
+        --red: #ff6b6b;
+        --red-lo: rgba(255, 107, 107, 0.1);
+        --teal: #3fc1c9;
+        --teal-lo: rgba(63, 193, 201, 0.1);
+        --text: #e4e6ee;
+        --text2: #9599aa;
+        --text3: #5a5d6b;
+        --serif: "DM Serif Display", Georgia, serif;
+        --sans: "DM Sans", system-ui, sans-serif;
+        --mono: "JetBrains Mono", monospace;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.75;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── Ambient background ───────────────────────────────────── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 70% 50% at 15% 10%,
+            rgba(108, 99, 255, 0.09) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 50% 40% at 85% 80%,
+            rgba(61, 214, 140, 0.06) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 40% 30% at 50% 50%,
+            rgba(245, 200, 66, 0.04) 0%,
+            transparent 60%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ── Noise grain overlay ──────────────────────────────────── */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.5;
+      }
+
+      /* ── Layout wrapper ───────────────────────────────────────── */
+      .wrapper {
+        position: relative;
+        z-index: 1;
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0 24px 80px;
+      }
+
+      /* ── Header / Hero ────────────────────────────────────────── */
+      .hero {
+        padding: 64px 0 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        position: relative;
+      }
+
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent-lo);
+        border: 1px solid var(--accent-md);
+        border-radius: 20px;
+        padding: 5px 14px 5px 10px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 22px;
+        animation: fadeUp 0.5s ease both;
+      }
+
+      .hero-eyebrow-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        flex-shrink: 0;
+        animation: blink 2.4s ease-in-out infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .hero-app-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+        animation: fadeUp 0.5s 0.08s ease both;
+      }
+
+      .hero-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: linear-gradient(
+          135deg,
+          rgb(248, 248, 255),
+          rgb(223, 240, 232)
+        );
+        /* border: 1.5px solid var(--border2); */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        flex-shrink: 0;
+        box-shadow: 0 4px 24px rgba(108, 99, 255, 0.25);
+      }
+
+      .hero-app-info {
+      }
+      .hero-app-name {
+        font-family: var(--serif);
+        font-size: 22px;
+        color: var(--text);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .hero-app-tagline {
+        font-size: 11.5px;
+        color: var(--text3);
+        font-family: var(--mono);
+        letter-spacing: 0.06em;
+        margin-top: 2px;
+      }
+
+      .hero-title {
+        font-family: var(--serif);
+        font-size: clamp(32px, 6vw, 48px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--text);
+        margin-bottom: 18px;
+        animation: fadeUp 0.5s 0.14s ease both;
+      }
+
+      .hero-title em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        animation: fadeUp 0.5s 0.2s ease both;
+      }
+
+      .meta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 5px 11px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--text2);
+      }
+
+      .meta-pill-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ── Divider line ─────────────────────────────────────────── */
+      .divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border2) 20%,
+          var(--border2) 80%,
+          transparent
+        );
+        margin: 36px 0;
+        animation: fadeUp 0.5s 0.26s ease both;
+      }
+
+      /* ── TOC / Nav ────────────────────────────────────────────── */
+      .toc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin-bottom: 44px;
+        animation: fadeUp 0.5s 0.32s ease both;
+      }
+
+      .toc-header {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: var(--text3);
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .toc-header::before {
+        content: "";
+        display: block;
+        width: 3px;
+        height: 12px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      .toc-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 16px;
+      }
+
+      @media (max-width: 500px) {
+        .toc-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .toc-list li a {
+        color: var(--text2);
+        text-decoration: none;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 0;
+        border-bottom: 1px solid transparent;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+
+      .toc-list li a:hover {
+        color: var(--accent);
+        border-bottom-color: var(--accent-md);
+      }
+
+      .toc-num {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text3);
+        width: 18px;
+        flex-shrink: 0;
+      }
+
+      /* ── Section block ────────────────────────────────────────── */
+      .section {
+        margin-bottom: 44px;
+        animation: fadeUp 0.5s ease both;
+      }
+
+      .section-anchor {
+        display: block;
+        margin-top: -80px;
+        padding-top: 80px;
+        visibility: hidden;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .section-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .section-title-wrap {
+      }
+
+      .section-num {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text3);
+        letter-spacing: 0.1em;
+        display: block;
+        margin-bottom: 3px;
+      }
+
+      .section-title {
+        font-family: var(--serif);
+        font-size: 22px;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+
+      .section-body {
+        padding-left: 58px;
+        color: var(--text2);
+        font-size: 14.5px;
+        line-height: 1.8;
+      }
+
+      @media (max-width: 500px) {
+        .section-body {
+          padding-left: 0;
+        }
+      }
+
+      .section-body p {
+        margin-bottom: 12px;
+      }
+      .section-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* ── Highlight boxes ──────────────────────────────────────── */
+      .highlight-box {
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-top: 14px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        border: 1px solid;
+      }
+
+      .highlight-box .hb-icon {
+        font-size: 16px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .highlight-box p {
+        font-size: 13.5px !important;
+        line-height: 1.65;
+        margin: 0 !important;
+      }
+
+      .hb-green {
+        background: var(--green-lo);
+        border-color: rgba(61, 214, 140, 0.22);
+      }
+      .hb-gold {
+        background: var(--gold-lo);
+        border-color: rgba(245, 200, 66, 0.22);
+      }
+      .hb-red {
+        background: var(--red-lo);
+        border-color: rgba(255, 107, 107, 0.22);
+      }
+      .hb-teal {
+        background: var(--teal-lo);
+        border-color: rgba(63, 193, 201, 0.22);
+      }
+      .hb-accent {
+        background: var(--accent-lo);
+        border-color: var(--accent-md);
+      }
+
+      /* ── Contact card ─────────────────────────────────────────── */
+      .contact-card {
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 16px;
+        padding: 24px 28px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+
+      .contact-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-lo),
+          rgba(61, 214, 140, 0.12)
+        );
+        border: 1px solid var(--border2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+
+      .contact-info {
+      }
+      .contact-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .contact-email {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--accent-lo);
+        border: 1px solid var(--accent-md);
+        border-radius: 8px;
+        padding: 5px 12px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--accent);
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .contact-email:hover {
+        background: rgba(108, 99, 255, 0.2);
+      }
+
+      /* ── Effective date strip ─────────────────────────────────── */
+      .date-strip {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 18px;
+        margin-top: 14px;
+        font-size: 13.5px;
+        color: var(--text2);
+      }
+
+      .date-strip strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* ── Footer ───────────────────────────────────────────────── */
+      .footer {
+        margin-top: 60px;
+        padding-top: 28px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(
+          135deg,
+          rgb(247, 247, 255),
+          rgb(249, 255, 252)
+        );
+        /* border: 1px solid var(--border2); */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+      }
+
+      .footer-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .footer-sub {
+        font-size: 11px;
+        color: var(--text3);
+        font-family: var(--mono);
+        letter-spacing: 0.04em;
+      }
+
+      .footer-right {
+        font-size: 12px;
+        color: var(--text3);
+        font-family: var(--mono);
+        text-align: right;
+        line-height: 1.6;
+      }
+
+      /* ── Animations ───────────────────────────────────────────── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* staggered sections via JS scroll observer */
+      .section {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.45s ease,
+          transform 0.45s ease;
+      }
+      .section.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── Scrollbar ────────────────────────────────────────────── */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border2);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text3);
+      }
+
+      /* ── Back-to-top ──────────────────────────────────────────── */
+      #btt {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        width: 40px;
+        height: 40px;
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+        z-index: 99;
+        font-size: 16px;
+        color: var(--text2);
+        text-decoration: none;
+      }
+      #btt.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      #btt:hover {
+        background: var(--accent-lo);
+        border-color: var(--accent-md);
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- ── Hero ─────────────────────────────────────────────────── -->
+      <header class="hero">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          Dokumen Resmi · Privacy Policy
+        </div>
+
+        <div class="hero-app-row">
+          <div class="hero-logo">
+            <img
+              src="./assets/img/finara_color_logo.svg"
+              alt="Logo Finara"
+              width="40"
+              height="40"
+            />
+          </div>
+          <div class="hero-app-info">
+            <div class="hero-app-name">Finara</div>
+            <div class="hero-app-tagline">PENGELOLA KEUANGAN</div>
+          </div>
+        </div>
+
+        <h1 class="hero-title">Kebijakan<br /><em>Privasi</em></h1>
+
+        <div class="hero-meta">
+          <span class="meta-pill"
+            ><span class="meta-pill-dot" style="background: var(--green)"></span
+            >Berlaku: 28 Januari 2026</span
+          >
+          <span class="meta-pill"
+            ><span
+              class="meta-pill-dot"
+              style="background: var(--accent)"
+            ></span
+            >Bahasa Indonesia</span
+          >
+          <span class="meta-pill"
+            ><span class="meta-pill-dot" style="background: var(--gold)"></span
+            >SariLab Studio</span
+          >
+          <span class="meta-pill"
+            ><span class="meta-pill-dot" style="background: var(--teal)"></span
+            >Android App</span
+          >
+        </div>
+      </header>
+
+      <div class="divider"></div>
+
+      <!-- ── Introduction ──────────────────────────────────────────── -->
+      <p
+        style="
+          color: var(--text2);
+          font-size: 14.5px;
+          line-height: 1.8;
+          margin-bottom: 32px;
+          animation: fadeUp 0.5s 0.28s ease both;
+        "
+      >
+        Kebijakan Privasi ini berlaku untuk aplikasi
+        <strong style="color: var(--text)">Finara – Pengelola Keuangan</strong>
+        (selanjutnya disebut "Aplikasi") untuk perangkat seluler, yang dibuat
+        oleh
+        <strong style="color: var(--text)">SariLab Studio</strong> (selanjutnya
+        disebut "Penyedia Layanan") sebagai layanan yang didukung iklan. Layanan
+        ini disediakan sebagaimana adanya ("AS IS").
+      </p>
+
+      <!-- ── TOC ────────────────────────────────────────────────────── -->
+      <nav class="toc" aria-label="Daftar Isi">
+        <div class="toc-header">Daftar Isi</div>
+        <ol class="toc-list">
+          <li>
+            <a href="#s1"
+              ><span class="toc-num">01.</span> Informasi yang Dikumpulkan</a
+            >
+          </li>
+          <li>
+            <a href="#s2"><span class="toc-num">02.</span> Informasi Lokasi</a>
+          </li>
+          <li>
+            <a href="#s3"><span class="toc-num">03.</span> Pihak Ketiga</a>
+          </li>
+          <li>
+            <a href="#s4"><span class="toc-num">04.</span> Hak Opt-Out</a>
+          </li>
+          <li>
+            <a href="#s5"><span class="toc-num">05.</span> Perlindungan Anak</a>
+          </li>
+          <li>
+            <a href="#s6"><span class="toc-num">06.</span> Keamanan Data</a>
+          </li>
+          <li>
+            <a href="#s7"
+              ><span class="toc-num">07.</span> Perubahan Kebijakan</a
+            >
+          </li>
+          <li>
+            <a href="#s8"><span class="toc-num">08.</span> Persetujuan Anda</a>
+          </li>
+          <li>
+            <a href="#s9"><span class="toc-num">09.</span> Hubungi Kami</a>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- ── Section 1 ──────────────────────────────────────────────── -->
+      <div class="section" id="s1-wrap">
+        <span class="section-anchor" id="s1"></span>
+        <div class="section-header">
+          <div
+            class="section-icon"
+            style="
+              background: var(--accent-lo);
+              border: 1px solid var(--accent-md);
+            "
+          >
+            🔍
+          </div>
+          <div class="section-title-wrap">
+            <span class="section-num">01 — PENGUMPULAN INFORMASI</span>
+            <h2 class="section-title">
+              Informasi yang Diperoleh Aplikasi &amp; Cara Penggunaannya
+            </h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>
+            Aplikasi
+            <strong style="color: var(--text)"
+              >tidak mengumpulkan informasi pribadi apa pun</strong
+            >
+            saat Anda mengunduh dan menggunakannya. Registrasi tidak diperlukan
+            untuk menggunakan Aplikasi.
+          </p>
+          <p>
+            Semua data yang terkait dengan perhitungan keuangan Anda — termasuk
+            transaksi pemasukan, pengeluaran, dompet (wallet), anggaran
+            (budget), serta kategori — disimpan secara lokal di perangkat Anda
+            dan
+            <strong style="color: var(--text)"
+              >tidak dikirimkan ke server Penyedia Layanan</strong
+            >.
+          </p>
+          <div class="highlight-box hb-green">
+            <span class="hb-icon">✅</span>
+            <p>
+              Data keuangan Anda sepenuhnya berada di bawah kendali Anda dan
+              hanya tersimpan di perangkat lokal. Penyedia Layanan tidak
+              memiliki akses ke data tersebut.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Section 2 ──────────────────────────────────────────────── -->
+      <div class="section" id="s2-wrap">
+        <span class="section-anchor" id="s2"></span>
+        <div class="section-header">
+          <div
+            class="section-icon"
+            style="
+              background: var(--teal-lo);
+              border: 1px solid rgba(63, 193, 201, 0.22);
+            "
+          >
+            📍
+          </div>
+          <div class="section-title-wrap">
+            <span class="section-num">02 — LOKASI PERANGKAT</span>
+            <h2 class="section-title">
+              Apakah Aplikasi Mengumpulkan Data Lokasi?
+            </h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>
+            Aplikasi ini
+            <strong style="color: var(--text)"
+              >tidak mengumpulkan informasi lokasi</strong
+            >
+            yang tepat (real-time) dari perangkat seluler Anda. Tidak ada izin
+            akses lokasi yang diminta maupun digunakan oleh Aplikasi.
+          </p>
+          <div class="highlight-box hb-teal">
+            <span class="hb-icon">📵</span>
+            <p>
+              Finara tidak pernah meminta, mengakses, atau menyimpan data GPS
+              maupun lokasi perangkat Anda dalam bentuk apa pun.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Section 3 ──────────────────────────────────────────────── -->
+      <div class="section" id="s3-wrap">
+        <span class="section-anchor" id="s3"></span>
+        <div class="section-header">
+          <div
+            class="section-icon"
+            style="
+              background: var(--gold-lo);
+              border: 1px solid rgba(245, 200, 66, 0.22);
+            "
+          >
+            🤝
+          </div>
+          <div class="section-title-wrap">
+            <span class="section-num">03 — PIHAK KETIGA</span>
+            <h2 class="section-title">
+              Apakah Pihak Ketiga Memiliki Akses ke Data Anda?
+            </h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>
+            Karena Aplikasi tidak mengumpulkan informasi pribadi apa pun,
+            <strong style="color: var(--text)"
+              >tidak ada data pribadi yang dibagikan kepada pihak ketiga</strong
+            >.
+          </p>
+          <p>
+            Namun demikian, Aplikasi mungkin menggunakan layanan pihak ketiga
+            seperti
+            <strong style="color: var(--text)">Google AdMob</strong> untuk
+            menampilkan iklan. Layanan iklan tersebut dapat mengumpulkan
+            informasi yang tidak dapat diidentifikasi secara pribadi guna
+            menyajikan iklan yang relevan.
+          </p>
+          <div class="highlight-box hb-gold">
+            <span class="hb-icon">ℹ️</span>
+            <p>
+              Penggunaan Google AdMob tunduk pada
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener"
+                style="
+                  color: var(--gold);
+                  text-decoration: underline;
+                  text-underline-offset: 3px;
+                "
+                >Kebijakan Privasi Google</a
+              >. Informasi yang dikumpulkan AdMob bersifat anonim dan tidak
+              dapat digunakan untuk mengidentifikasi Anda secara pribadi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Section 4 ──────────────────────────────────────────────── -->
+      <div class="section" id="s4-wrap">
+        <span class="section-anchor" id="s4"></span>
+        <div class="section-header">
+          <div
+            class="section-icon"
+            style="
+              background: var(--accent-lo);
+              border: 1px solid var(--accent-md);
+            "
+          >
+            🚪
+          </div>
+          <div class="section-title-wrap">
+            <span class="section-num">04 — HAK OPT-OUT</span>
+            <h2 class="section-title">Apa Hak Opt-Out Saya?</h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>
+            Anda dapat menghentikan semua pengumpulan informasi oleh Aplikasi
+            dengan mudah, yaitu dengan
+            <strong style="color: var(--text)"
+              >menghapus (uninstall) Aplikasi</strong
+            >
+            dari perangkat Anda.
+          </p>
+          <p>
+            Anda dapat menggunakan proses uninstall standar yang tersedia pada
+            perangkat seluler Anda atau melalui marketplace aplikasi seluler
+            (Google Play Store).
+          </p>
+          <div class="highlight-box hb-accent">
+            <span class="hb-icon">💡</span>
+            <p>
+              Karena semua data tersimpan secara lokal, menghapus Aplikasi juga
+              akan menghapus seluruh data keuangan Anda dari perangkat tersebut
+              secara permanen.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Section 5 ──────────────────────────────────────────────── -->
+      <div class="section" id="s5-wrap">
+        <span class="section-anchor" id="s5"></span>
+        <div class="section-header">
+          <div
+            class="section-icon"
+            style="
+              background: var(--green-lo);
+              border: 1px solid rgba(61, 214, 140, 0.22);
+            "
+          >
+            👶
+          </div>
+          <div class="section-title-wrap">
+            <span class="section-num">05 — PERLINDUNGAN ANAK</span>
+            <h2 class="section-title">Perlindungan Pengguna di Bawah Umur</h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>
+            Aplikasi ini tidak digunakan untuk secara sengaja meminta data dari
+            atau memasarkan kepada
+            <strong style="color: var(--text)"
+              >anak-anak di bawah usia 13 tahun</strong
+            >. Penyedia Layanan tidak secara sengaja mengumpulkan informasi yang
+            dapat diidentifikasi secara pribadi dari anak-anak.
+          </p>
+          <p>
+            Jika Anda adalah orang tua atau wali dan Anda mengetahui bahwa anak
+            Anda telah memberikan informasi pribadi kepada kami, silakan hubungi
+            kami segera sehingga kami dapat mengambil tindakan yang diperlukan.
+          </p>
+          <div class="highlight-box hb-green">
+            <span class="hb-icon">🛡️</span>
+            <p>
+              Perlindungan anak adalah prioritas kami. Kami berkomitmen untuk
+              mematuhi peraturan perlindungan data anak yang berlaku, termasuk
+              COPPA (Children's Online Privacy Protection Act).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Section 6 ──────────────────────────────────────────────── -->
+      <div class="section" id="s6-wrap">
+        <span class="section-anchor" id="s6"></span>
+        <div class="section-header">
+          <div
+            class="section-icon"
+            style="
+              background: var(--teal-lo);
+              border: 1px solid rgba(63, 193, 201, 0.22);
+            "
+          >
+            🔐
+          </div>
+          <div class="section-title-wrap">
+            <span class="section-num">06 — KEAMANAN DATA</span>
+            <h2 class="section-title">Bagaimana Keamanan Data Anda Dijaga?</h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>
+            Penyedia Layanan peduli terhadap penjagaan kerahasiaan informasi
+            Anda. Data Aplikasi disimpan secara lokal di perangkat Anda dan
+            dapat dilindungi dengan fitur
+            <strong style="color: var(--text)">PIN 6 digit</strong> serta
+            <strong style="color: var(--text)">autentikasi biometrik</strong>
+            (sidik jari / Face ID) yang tersedia di dalam Aplikasi.
+          </p>
+          <p>
+            Harap diperhatikan bahwa meskipun kami menyediakan langkah-langkah
+            keamanan dalam Aplikasi, tidak ada metode penyimpanan elektronik
+            yang 100% aman. Kami mendorong Anda untuk menggunakan fitur backup
+            yang tersedia untuk melindungi data Anda.
+          </p>
+          <div class="highlight-box hb-teal">
+            <span class="hb-icon">🔒</span>
+            <p>
+              Aktifkan fitur <strong>Kunci PIN</strong> dan
+              <strong>Biometrik</strong> di menu Pengaturan Aplikasi untuk
+              lapisan keamanan tambahan pada data keuangan Anda.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Section 7 ──────────────────────────────────────────────── -->
+      <div class="section" id="s7-wrap">
+        <span class="section-anchor" id="s7"></span>
+        <div class="section-header">
+          <div
+            class="section-icon"
+            style="
+              background: var(--gold-lo);
+              border: 1px solid rgba(245, 200, 66, 0.22);
+            "
+          >
+            🔄
+          </div>
+          <div class="section-title-wrap">
+            <span class="section-num">07 — PERUBAHAN KEBIJAKAN</span>
+            <h2 class="section-title">Bagaimana Jika Kebijakan Ini Berubah?</h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>
+            Kebijakan Privasi ini dapat diperbarui dari waktu ke waktu. Penyedia
+            Layanan akan memberi tahu Anda tentang perubahan apa pun dengan
+            <strong style="color: var(--text)">memperbarui halaman ini</strong>.
+            Anda disarankan untuk memeriksa halaman ini secara berkala untuk
+            melihat perubahan terbaru.
+          </p>
+          <div class="date-strip">
+            <span>📅</span>
+            <span
+              >Kebijakan Privasi ini berlaku efektif sejak
+              <strong>28 Januari 2026</strong></span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Section 8 ──────────────────────────────────────────────── -->
+      <div class="section" id="s8-wrap">
+        <span class="section-anchor" id="s8"></span>
+        <div class="section-header">
+          <div
+            class="section-icon"
+            style="
+              background: var(--accent-lo);
+              border: 1px solid var(--accent-md);
+            "
+          >
+            ✍️
+          </div>
+          <div class="section-title-wrap">
+            <span class="section-num">08 — PERSETUJUAN</span>
+            <h2 class="section-title">Persetujuan Anda</h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>
+            Dengan menggunakan Aplikasi, Anda menyetujui pemrosesan informasi
+            Anda sebagaimana diatur dalam Kebijakan Privasi ini, baik yang
+            berlaku saat ini maupun yang diubah oleh kami di kemudian hari.
+          </p>
+          <div class="highlight-box hb-accent">
+            <span class="hb-icon">📋</span>
+            <p>
+              Jika Anda tidak menyetujui kebijakan ini, harap hentikan
+              penggunaan Aplikasi dan hapus dari perangkat Anda.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Section 9 ──────────────────────────────────────────────── -->
+      <div class="section" id="s9-wrap">
+        <span class="section-anchor" id="s9"></span>
+        <div class="section-header">
+          <div
+            class="section-icon"
+            style="
+              background: var(--green-lo);
+              border: 1px solid rgba(61, 214, 140, 0.22);
+            "
+          >
+            💬
+          </div>
+          <div class="section-title-wrap">
+            <span class="section-num">09 — KONTAK</span>
+            <h2 class="section-title">Hubungi Kami</h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>
+            Jika Anda memiliki pertanyaan atau kekhawatiran mengenai privasi
+            saat menggunakan Aplikasi, atau memiliki pertanyaan tentang praktik
+            kami, silakan hubungi Penyedia Layanan melalui:
+          </p>
+          <div class="contact-card">
+            <div class="contact-avatar">🏢</div>
+            <div class="contact-info">
+              <div class="contact-name">SariLab Studio</div>
+              <a href="mailto:sudiartack69@gmail.com" class="contact-email">
+                <span>✉️</span>
+                sudiartack69@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Footer ─────────────────────────────────────────────────── -->
+      <footer class="footer">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img
+              src="./assets/img/finara_color_logo.svg"
+              alt="Logo Finara"
+              width="24"
+              height="24"
+            />
+          </div>
+          <div>
+            <div class="footer-name">Finara – Pengelola Keuangan</div>
+            <div class="footer-sub">
+              © 2026 SariLab Studio · All rights reserved
+            </div>
+          </div>
+        </div>
+        <div class="footer-right">
+          Berlaku sejak 20 Maret 2026<br />
+          v1.0 · Bahasa Indonesia
+        </div>
+      </footer>
+    </div>
+    <!-- /wrapper -->
+
+    <!-- Back to top -->
+    <a href="#" id="btt" aria-label="Kembali ke atas" title="Kembali ke atas"
+      >↑</a
+    >
+
+    <script>
+      // ── Scroll-reveal sections ──────────────────────────────────
+      const sections = document.querySelectorAll(".section");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.07, rootMargin: "0px 0px -40px 0px" },
+      );
+      sections.forEach((s) => io.observe(s));
+
+      // ── Back-to-top button ──────────────────────────────────────
+      const btt = document.getElementById("btt");
+      window.addEventListener("scroll", () => {
+        btt.classList.toggle("show", window.scrollY > 320);
+      });
+    </script>
+  </body>
+</html>

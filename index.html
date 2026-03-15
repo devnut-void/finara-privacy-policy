@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kebijakan Privasi / Privacy Policy – Finara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0b0c10;
+        --bg2: #111318;
+        --surface: #17191f;
+        --card: #1d1f27;
+        --border: #272a34;
+        --border2: #31343f;
+        --accent: #6c63ff;
+        --accent-lo: rgba(108, 99, 255, 0.12);
+        --accent-md: rgba(108, 99, 255, 0.28);
+        --green: #3dd68c;
+        --green-lo: rgba(61, 214, 140, 0.1);
+        --gold: #f5c842;
+        --gold-lo: rgba(245, 200, 66, 0.1);
+        --red: #ff6b6b;
+        --red-lo: rgba(255, 107, 107, 0.1);
+        --teal: #3fc1c9;
+        --teal-lo: rgba(63, 193, 201, 0.1);
+        --text: #e4e6ee;
+        --text2: #9599aa;
+        --text3: #5a5d6b;
+        --serif: "DM Serif Display", Georgia, serif;
+        --sans: "DM Sans", system-ui, sans-serif;
+        --mono: "JetBrains Mono", monospace;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.75;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 70% 50% at 15% 10%,
+            rgba(108, 99, 255, 0.09) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 50% 40% at 85% 80%,
+            rgba(61, 214, 140, 0.06) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 40% 30% at 50% 50%,
+            rgba(245, 200, 66, 0.04) 0%,
+            transparent 60%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.5;
+      }
+
+      .wrapper {
+        position: relative;
+        z-index: 1;
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0 24px 80px;
+      }
+
+      /* ── Language Toggle ────────────────────────────────────────── */
+      .lang-bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        justify-content: flex-end;
+        padding: 14px 0 10px;
+        background: linear-gradient(to bottom, var(--bg) 70%, transparent);
+      }
+
+      .lang-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 12px;
+        padding: 4px;
+        position: relative;
+      }
+
+      .lang-slider {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: calc(50% - 4px);
+        height: calc(100% - 8px);
+        background: var(--accent);
+        border-radius: 8px;
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 2px 12px rgba(108, 99, 255, 0.4);
+      }
+
+      .lang-toggle.en .lang-slider {
+        transform: translateX(calc(100% + 0px));
+      }
+
+      .lang-btn {
+        position: relative;
+        z-index: 1;
+        padding: 7px 18px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        border: none;
+        background: none;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: color 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text3);
+        min-width: 80px;
+        justify-content: center;
+      }
+
+      .lang-btn.active {
+        color: #fff;
+      }
+      .lang-btn:not(.active):hover {
+        color: var(--text2);
+      }
+
+      .lang-flag {
+        font-size: 14px;
+      }
+
+      /* ── Hero ────────────────────────────────────────────────────── */
+      .hero {
+        padding: 16px 0 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+      }
+
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent-lo);
+        border: 1px solid var(--accent-md);
+        border-radius: 20px;
+        padding: 5px 14px 5px 10px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 22px;
+        animation: fadeUp 0.5s ease both;
+      }
+
+      .hero-eyebrow-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: blink 2.4s ease-in-out infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .hero-app-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+        animation: fadeUp 0.5s 0.08s ease both;
+      }
+
+      .hero-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: linear-gradient(
+          135deg,
+          rgb(233, 232, 255),
+          rgb(235, 255, 245)
+        );
+        /* border: 1.5px solid var(--border2); */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        flex-shrink: 0;
+        box-shadow: 0 4px 24px rgba(108, 99, 255, 0.25);
+      }
+
+      .hero-app-name {
+        font-family: var(--serif);
+        font-size: 22px;
+        color: var(--text);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-app-tagline {
+        font-size: 11.5px;
+        color: var(--text3);
+        font-family: var(--mono);
+        letter-spacing: 0.06em;
+        margin-top: 2px;
+      }
+
+      .hero-title {
+        font-family: var(--serif);
+        font-size: clamp(30px, 6vw, 46px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--text);
+        margin-bottom: 18px;
+        animation: fadeUp 0.5s 0.14s ease both;
+        min-height: 2.2em; /* prevent layout shift on lang switch */
+      }
+
+      .hero-title em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        animation: fadeUp 0.5s 0.2s ease both;
+      }
+
+      .meta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 5px 11px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--text2);
+      }
+
+      .meta-pill-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ── Divider ─────────────────────────────────────────────────── */
+      .divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border2) 20%,
+          var(--border2) 80%,
+          transparent
+        );
+        margin: 32px 0;
+        animation: fadeUp 0.5s 0.26s ease both;
+      }
+
+      /* ── Intro ───────────────────────────────────────────────────── */
+      .intro-text {
+        color: var(--text2);
+        font-size: 14.5px;
+        line-height: 1.8;
+        margin-bottom: 32px;
+        animation: fadeUp 0.5s 0.28s ease both;
+      }
+
+      /* ── TOC ─────────────────────────────────────────────────────── */
+      .toc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin-bottom: 44px;
+        animation: fadeUp 0.5s 0.32s ease both;
+      }
+
+      .toc-header {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: var(--text3);
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .toc-header::before {
+        content: "";
+        display: block;
+        width: 3px;
+        height: 12px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      .toc-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 16px;
+      }
+      @media (max-width: 500px) {
+        .toc-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .toc-list li a {
+        color: var(--text2);
+        text-decoration: none;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 0;
+        border-bottom: 1px solid transparent;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .toc-list li a:hover {
+        color: var(--accent);
+        border-bottom-color: var(--accent-md);
+      }
+
+      .toc-num {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text3);
+        width: 18px;
+        flex-shrink: 0;
+      }
+
+      /* ── Section ─────────────────────────────────────────────────── */
+      .section {
+        margin-bottom: 44px;
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.45s ease,
+          transform 0.45s ease;
+      }
+      .section.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      .section-anchor {
+        display: block;
+        margin-top: -80px;
+        padding-top: 80px;
+        visibility: hidden;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .section-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .section-num {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text3);
+        letter-spacing: 0.1em;
+        display: block;
+        margin-bottom: 3px;
+      }
+
+      .section-title {
+        font-family: var(--serif);
+        font-size: 22px;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+
+      .section-body {
+        padding-left: 58px;
+        color: var(--text2);
+        font-size: 14.5px;
+        line-height: 1.8;
+      }
+      @media (max-width: 500px) {
+        .section-body {
+          padding-left: 0;
+        }
+      }
+      .section-body p {
+        margin-bottom: 12px;
+      }
+      .section-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* ── Highlight boxes ─────────────────────────────────────────── */
+      .highlight-box {
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-top: 14px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        border: 1px solid;
+      }
+      .highlight-box .hb-icon {
+        font-size: 16px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .highlight-box p {
+        font-size: 13.5px !important;
+        line-height: 1.65;
+        margin: 0 !important;
+      }
+
+      .hb-green {
+        background: var(--green-lo);
+        border-color: rgba(61, 214, 140, 0.22);
+      }
+      .hb-gold {
+        background: var(--gold-lo);
+        border-color: rgba(245, 200, 66, 0.22);
+      }
+      .hb-red {
+        background: var(--red-lo);
+        border-color: rgba(255, 107, 107, 0.22);
+      }
+      .hb-teal {
+        background: var(--teal-lo);
+        border-color: rgba(63, 193, 201, 0.22);
+      }
+      .hb-accent {
+        background: var(--accent-lo);
+        border-color: var(--accent-md);
+      }
+
+      /* ── Date strip ──────────────────────────────────────────────── */
+      .date-strip {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 18px;
+        margin-top: 14px;
+        font-size: 13.5px;
+        color: var(--text2);
+      }
+      .date-strip strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* ── Contact card ────────────────────────────────────────────── */
+      .contact-card {
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 16px;
+        padding: 24px 28px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .contact-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-lo),
+          rgba(61, 214, 140, 0.12)
+        );
+        border: 1px solid var(--border2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+      .contact-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .contact-email {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--accent-lo);
+        border: 1px solid var(--accent-md);
+        border-radius: 8px;
+        padding: 5px 12px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--accent);
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .contact-email:hover {
+        background: rgba(108, 99, 255, 0.2);
+      }
+
+      /* ── Footer ──────────────────────────────────────────────────── */
+      .footer {
+        margin-top: 60px;
+        padding-top: 28px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .footer-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(
+          135deg,
+          rgb(248, 248, 255),
+          rgb(235, 255, 245)
+        );
+        /* border: 1px solid var(--border2); */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+      }
+      .footer-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .footer-sub {
+        font-size: 11px;
+        color: var(--text3);
+        font-family: var(--mono);
+        letter-spacing: 0.04em;
+      }
+      .footer-right {
+        font-size: 12px;
+        color: var(--text3);
+        font-family: var(--mono);
+        text-align: right;
+        line-height: 1.6;
+      }
+
+      /* ── Animations ──────────────────────────────────────────────── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* lang transition */
+      .lang-fade {
+        transition:
+          opacity 0.18s ease,
+          transform 0.18s ease;
+      }
+      .lang-fade.switching {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      /* ── Scrollbar ───────────────────────────────────────────────── */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border2);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text3);
+      }
+
+      /* ── Back to top ─────────────────────────────────────────────── */
+      #btt {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        width: 40px;
+        height: 40px;
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.3s,
+          background 0.2s,
+          color 0.2s;
+        z-index: 99;
+        font-size: 16px;
+        color: var(--text2);
+        text-decoration: none;
+      }
+      #btt.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #btt:hover {
+        background: var(--accent-lo);
+        border-color: var(--accent-md);
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- ── Language Bar ─────────────────────────────────────────── -->
+      <div class="lang-bar">
+        <div class="lang-toggle" id="langToggle">
+          <div class="lang-slider" id="langSlider"></div>
+          <button
+            class="lang-btn active"
+            id="btnID"
+            onclick="setLang('id')"
+            aria-label="Bahasa Indonesia"
+          >
+            <span class="lang-flag">🇮🇩</span> ID
+          </button>
+          <button
+            class="lang-btn"
+            id="btnEN"
+            onclick="setLang('en')"
+            aria-label="English"
+          >
+            <span class="lang-flag">🇬🇧</span> EN
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Hero ─────────────────────────────────────────────────── -->
+      <header class="hero lang-fade" id="heroSection">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          <span data-id="eyebrow">Dokumen Resmi · Kebijakan Privasi</span>
+          <span data-en="eyebrow" style="display: none"
+            >Official Document · Privacy Policy</span
+          >
+        </div>
+
+        <div class="hero-app-row">
+          <div class="hero-logo">
+            <img
+              src="./assets/img/finara_color_logo.svg"
+              alt="Logo Finara"
+              width="40"
+              height="40"
+            />
+          </div>
+          <div>
+            <div class="hero-app-name">Finara</div>
+            <div class="hero-app-tagline">PENGELOLA KEUANGAN</div>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-id="heroTitle">Kebijakan<br /><em>Privasi</em></span>
+          <span data-en="heroTitle" style="display: none"
+            >Privacy<br /><em>Policy</em></span
+          >
+        </h1>
+
+        <div class="hero-meta">
+          <span class="meta-pill"
+            ><span class="meta-pill-dot" style="background: var(--green)"></span
+            ><span data-t="effective">Berlaku: 20 Maret 2026</span></span
+          >
+          <span class="meta-pill"
+            ><span
+              class="meta-pill-dot"
+              style="background: var(--accent)"
+            ></span
+            ><span data-t="lang-badge">Bahasa Indonesia + English</span></span
+          >
+          <span class="meta-pill"
+            ><span class="meta-pill-dot" style="background: var(--gold)"></span
+            >SariLab Studio</span
+          >
+          <span class="meta-pill"
+            ><span class="meta-pill-dot" style="background: var(--teal)"></span
+            >Android App</span
+          >
+        </div>
+      </header>
+
+      <div class="divider"></div>
+
+      <!-- ── Intro ─────────────────────────────────────────────────── -->
+      <p class="intro-text lang-fade" id="introText"></p>
+
+      <!-- ── TOC ──────────────────────────────────────────────────── -->
+      <nav class="toc lang-fade" id="tocSection" aria-label="Table of Contents">
+        <div class="toc-header" id="tocTitle">Daftar Isi</div>
+        <ol class="toc-list" id="tocList"></ol>
+      </nav>
+
+      <!-- ── Sections ─────────────────────────────────────────────── -->
+      <div id="sectionsContainer"></div>
+
+      <!-- ── Footer ───────────────────────────────────────────────── -->
+      <footer class="footer lang-fade" id="footerSection">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img
+              src="./assets/img/finara_color_logo.svg"
+              alt="Logo Finara"
+              width="24"
+              height="24"
+            />
+          </div>
+          <div>
+            <div class="footer-name">Finara – Pengelola Keuangan</div>
+            <div class="footer-sub" id="footerSub">
+              © 2026 SariLab Studio · Seluruh hak dilindungi
+            </div>
+          </div>
+        </div>
+        <div class="footer-right" id="footerRight">
+          Berlaku sejak 20 Mar 2026<br />v1.0 · ID + EN
+        </div>
+      </footer>
+    </div>
+
+    <a href="#" id="btt" aria-label="Back to top">↑</a>
+
+    <script>
+      // ═══════════════════════════════════════════════════════════════
+      // Content Database
+      // ═══════════════════════════════════════════════════════════════
+      const content = {
+        id: {
+          intro: `Kebijakan Privasi ini berlaku untuk aplikasi <strong style="color:var(--text)">Finara – Pengelola Keuangan</strong> (selanjutnya disebut "Aplikasi") untuk perangkat seluler, yang dibuat oleh <strong style="color:var(--text)">SariLab Studio</strong> (selanjutnya disebut "Penyedia Layanan") sebagai layanan yang didukung iklan. Layanan ini disediakan sebagaimana adanya ("AS IS").`,
+          tocTitle: "Daftar Isi",
+          footerSub: "© 2026 SariLab Studio · Seluruh hak dilindungi",
+          footerRight: "Berlaku sejak 20 Maret 2026<br>v1.0 · ID + EN",
+          sections: [
+            {
+              id: "s1",
+              icon: "🔍",
+              iconBg: "var(--accent-lo)",
+              iconBorder: "var(--accent-md)",
+              num: "01 — PENGUMPULAN INFORMASI",
+              title: "Informasi yang Diperoleh Aplikasi & Cara Penggunaannya",
+              body: `
+              <p>Aplikasi <strong style="color:var(--text)">tidak mengumpulkan informasi pribadi apa pun</strong> saat Anda mengunduh dan menggunakannya. Registrasi tidak diperlukan untuk menggunakan Aplikasi.</p>
+              <p>Semua data yang terkait dengan pengelolaan keuangan Anda — termasuk transaksi pemasukan, pengeluaran, dompet (wallet), anggaran (budget), serta kategori — disimpan secara lokal di perangkat Anda dan <strong style="color:var(--text)">tidak dikirimkan ke server Penyedia Layanan</strong>.</p>
+              <div class="highlight-box hb-green"><span class="hb-icon">✅</span><p>Data keuangan Anda sepenuhnya berada di bawah kendali Anda dan hanya tersimpan di perangkat lokal. Penyedia Layanan tidak memiliki akses ke data tersebut.</p></div>`,
+            },
+            {
+              id: "s2",
+              icon: "📍",
+              iconBg: "var(--teal-lo)",
+              iconBorder: "rgba(63,193,201,.22)",
+              num: "02 — LOKASI PERANGKAT",
+              title: "Apakah Aplikasi Mengumpulkan Data Lokasi?",
+              body: `
+              <p>Aplikasi ini <strong style="color:var(--text)">tidak mengumpulkan informasi lokasi</strong> yang tepat (real-time) dari perangkat seluler Anda. Tidak ada izin akses lokasi yang diminta maupun digunakan oleh Aplikasi.</p>
+              <div class="highlight-box hb-teal"><span class="hb-icon">📵</span><p>Finara tidak pernah meminta, mengakses, atau menyimpan data GPS maupun lokasi perangkat Anda dalam bentuk apa pun.</p></div>`,
+            },
+            {
+              id: "s3",
+              icon: "🤝",
+              iconBg: "var(--gold-lo)",
+              iconBorder: "rgba(245,200,66,.22)",
+              num: "03 — PIHAK KETIGA",
+              title: "Apakah Pihak Ketiga Memiliki Akses ke Data Anda?",
+              body: `
+              <p>Karena Aplikasi tidak mengumpulkan informasi pribadi apa pun, <strong style="color:var(--text)">tidak ada data pribadi yang dibagikan kepada pihak ketiga</strong>.</p>
+              <p>Namun demikian, Aplikasi mungkin menggunakan layanan pihak ketiga seperti <strong style="color:var(--text)">Google AdMob</strong> untuk menampilkan iklan. Layanan iklan tersebut dapat mengumpulkan informasi yang tidak dapat diidentifikasi secara pribadi guna menyajikan iklan yang relevan.</p>
+              <div class="highlight-box hb-gold"><span class="hb-icon">ℹ️</span><p>Penggunaan Google AdMob tunduk pada <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">Kebijakan Privasi Google</a>. Informasi yang dikumpulkan AdMob bersifat anonim dan tidak dapat digunakan untuk mengidentifikasi Anda secara pribadi.</p></div>`,
+            },
+            {
+              id: "s4",
+              icon: "🚪",
+              iconBg: "var(--accent-lo)",
+              iconBorder: "var(--accent-md)",
+              num: "04 — HAK OPT-OUT",
+              title: "Apa Hak Opt-Out Saya?",
+              body: `
+              <p>Anda dapat menghentikan semua pengumpulan informasi oleh Aplikasi dengan mudah, yaitu dengan <strong style="color:var(--text)">menghapus (uninstall) Aplikasi</strong> dari perangkat Anda.</p>
+              <p>Anda dapat menggunakan proses uninstall standar yang tersedia pada perangkat seluler Anda atau melalui Google Play Store.</p>
+              <div class="highlight-box hb-accent"><span class="hb-icon">💡</span><p>Karena semua data tersimpan secara lokal, menghapus Aplikasi juga akan menghapus seluruh data keuangan Anda dari perangkat tersebut secara permanen.</p></div>`,
+            },
+            {
+              id: "s5",
+              icon: "👶",
+              iconBg: "var(--green-lo)",
+              iconBorder: "rgba(61,214,140,.22)",
+              num: "05 — PERLINDUNGAN ANAK",
+              title: "Perlindungan Pengguna di Bawah Umur",
+              body: `
+              <p>Aplikasi ini tidak digunakan untuk secara sengaja meminta data dari atau memasarkan kepada <strong style="color:var(--text)">anak-anak di bawah usia 13 tahun</strong>. Penyedia Layanan tidak secara sengaja mengumpulkan informasi yang dapat diidentifikasi secara pribadi dari anak-anak.</p>
+              <p>Jika Anda adalah orang tua atau wali dan mengetahui bahwa anak Anda telah memberikan informasi pribadi, silakan hubungi kami segera.</p>
+              <div class="highlight-box hb-green"><span class="hb-icon">🛡️</span><p>Kami berkomitmen mematuhi peraturan perlindungan data anak yang berlaku, termasuk COPPA (Children's Online Privacy Protection Act).</p></div>`,
+            },
+            {
+              id: "s6",
+              icon: "🔐",
+              iconBg: "var(--teal-lo)",
+              iconBorder: "rgba(63,193,201,.22)",
+              num: "06 — KEAMANAN DATA",
+              title: "Bagaimana Keamanan Data Anda Dijaga?",
+              body: `
+              <p>Penyedia Layanan peduli terhadap penjagaan kerahasiaan informasi Anda. Data Aplikasi disimpan secara lokal dan dapat dilindungi dengan fitur <strong style="color:var(--text)">PIN 6 digit</strong> serta <strong style="color:var(--text)">autentikasi biometrik</strong> (sidik jari / Face ID) yang tersedia di dalam Aplikasi.</p>
+              <p>Harap diperhatikan bahwa tidak ada metode penyimpanan elektronik yang 100% aman. Kami mendorong Anda untuk menggunakan fitur backup yang tersedia.</p>
+              <div class="highlight-box hb-teal"><span class="hb-icon">🔒</span><p>Aktifkan fitur <strong>Kunci PIN</strong> dan <strong>Biometrik</strong> di menu Pengaturan Aplikasi untuk lapisan keamanan tambahan pada data keuangan Anda.</p></div>`,
+            },
+            {
+              id: "s7",
+              icon: "🔄",
+              iconBg: "var(--gold-lo)",
+              iconBorder: "rgba(245,200,66,.22)",
+              num: "07 — PERUBAHAN KEBIJAKAN",
+              title: "Bagaimana Jika Kebijakan Ini Berubah?",
+              body: `
+              <p>Kebijakan Privasi ini dapat diperbarui dari waktu ke waktu. Penyedia Layanan akan memberi tahu Anda dengan <strong style="color:var(--text)">memperbarui halaman ini</strong>. Anda disarankan untuk memeriksa halaman ini secara berkala.</p>
+              <div class="date-strip"><span>📅</span><span>Kebijakan ini berlaku efektif sejak <strong>20 Maret 2026</strong></span></div>`,
+            },
+            {
+              id: "s8",
+              icon: "✍️",
+              iconBg: "var(--accent-lo)",
+              iconBorder: "var(--accent-md)",
+              num: "08 — PERSETUJUAN",
+              title: "Persetujuan Anda",
+              body: `
+              <p>Dengan menggunakan Aplikasi, Anda menyetujui pemrosesan informasi Anda sebagaimana diatur dalam Kebijakan Privasi ini, baik yang berlaku saat ini maupun yang diubah di kemudian hari.</p>
+              <div class="highlight-box hb-accent"><span class="hb-icon">📋</span><p>Jika Anda tidak menyetujui kebijakan ini, harap hentikan penggunaan Aplikasi dan hapus dari perangkat Anda.</p></div>`,
+            },
+            {
+              id: "s9",
+              icon: "💬",
+              iconBg: "var(--green-lo)",
+              iconBorder: "rgba(61,214,140,.22)",
+              num: "09 — KONTAK",
+              title: "Hubungi Kami",
+              body: `
+              <p>Jika Anda memiliki pertanyaan mengenai privasi saat menggunakan Aplikasi, silakan hubungi Penyedia Layanan melalui:</p>
+              <div class="contact-card">
+                <div class="contact-avatar">🏢</div>
+                <div>
+                  <div class="contact-name">SariLab Studio</div>
+                  <a href="mailto:sudiartack69@gmail.com" class="contact-email"><span>✉️</span>sudiartack69@gmail.com</a>
+                </div>
+              </div>`,
+            },
+          ],
+        },
+
+        en: {
+          intro: `This Privacy Policy applies to the <strong style="color:var(--text)">Finara – Personal Finance Manager</strong> app (referred to as "Application") for mobile devices, created by <strong style="color:var(--text)">SariLab Studio</strong> (referred to as "Service Provider") as an Ad Supported service. This service is provided "AS IS".`,
+          tocTitle: "Table of Contents",
+          footerSub: "© 2026 SariLab Studio · All rights reserved",
+          footerRight: "Effective 20 March 2026<br>v1.0 · ID + EN",
+          sections: [
+            {
+              id: "s1",
+              icon: "🔍",
+              iconBg: "var(--accent-lo)",
+              iconBorder: "var(--accent-md)",
+              num: "01 — DATA COLLECTION",
+              title:
+                "What Information Does the Application Obtain and How Is It Used?",
+              body: `
+              <p>The Application does <strong style="color:var(--text)">not obtain any personal information</strong> when you download and use it. Registration is not required to use the Application.</p>
+              <p>All data related to your financial management — including income and expense transactions, wallets, budgets, and categories — is stored locally on your device and is <strong style="color:var(--text)">not transmitted to the Service Provider's servers</strong>.</p>
+              <div class="highlight-box hb-green"><span class="hb-icon">✅</span><p>Your financial data is entirely under your control and stored only on your local device. The Service Provider has no access to this data.</p></div>`,
+            },
+            {
+              id: "s2",
+              icon: "📍",
+              iconBg: "var(--teal-lo)",
+              iconBorder: "rgba(63,193,201,.22)",
+              num: "02 — DEVICE LOCATION",
+              title:
+                "Does the Application Collect Precise Real-Time Location Information?",
+              body: `
+              <p>This Application does <strong style="color:var(--text)">not collect precise real-time location information</strong> from your mobile device. No location permissions are requested or used by the Application.</p>
+              <div class="highlight-box hb-teal"><span class="hb-icon">📵</span><p>Finara never requests, accesses, or stores GPS data or any form of device location information.</p></div>`,
+            },
+            {
+              id: "s3",
+              icon: "🤝",
+              iconBg: "var(--gold-lo)",
+              iconBorder: "rgba(245,200,66,.22)",
+              num: "03 — THIRD PARTIES",
+              title:
+                "Do Third Parties See or Have Access to Information Obtained by the Application?",
+              body: `
+              <p>Since the Application does not collect any personal information, <strong style="color:var(--text)">no personal data is shared with third parties</strong>.</p>
+              <p>However, the Application may use third-party services such as <strong style="color:var(--text)">Google AdMob</strong> for advertisements, which may collect non-identifiable information to provide relevant ads.</p>
+              <div class="highlight-box hb-gold"><span class="hb-icon">ℹ️</span><p>Use of Google AdMob is subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">Google's Privacy Policy</a>. Information collected by AdMob is anonymous and cannot be used to personally identify you.</p></div>`,
+            },
+            {
+              id: "s4",
+              icon: "🚪",
+              iconBg: "var(--accent-lo)",
+              iconBorder: "var(--accent-md)",
+              num: "04 — OPT-OUT RIGHTS",
+              title: "What Are My Opt-Out Rights?",
+              body: `
+              <p>You can stop all collection of information by the Application by simply <strong style="color:var(--text)">uninstalling the Application</strong> from your device.</p>
+              <p>You may use the standard uninstall processes available on your mobile device or via the Google Play Store.</p>
+              <div class="highlight-box hb-accent"><span class="hb-icon">💡</span><p>Since all data is stored locally, uninstalling the Application will also permanently delete all your financial data from that device.</p></div>`,
+            },
+            {
+              id: "s5",
+              icon: "👶",
+              iconBg: "var(--green-lo)",
+              iconBorder: "rgba(61,214,140,.22)",
+              num: "05 — CHILDREN",
+              title: "Protection of Children Under 13",
+              body: `
+              <p>The Application is not used to knowingly solicit data from or market to <strong style="color:var(--text)">children under the age of 13</strong>. The Service Provider does not knowingly collect personally identifiable information from children.</p>
+              <p>If you are a parent or guardian and you believe your child has provided personal information, please contact us immediately.</p>
+              <div class="highlight-box hb-green"><span class="hb-icon">🛡️</span><p>We are committed to complying with applicable child data protection laws, including COPPA (Children's Online Privacy Protection Act).</p></div>`,
+            },
+            {
+              id: "s6",
+              icon: "🔐",
+              iconBg: "var(--teal-lo)",
+              iconBorder: "rgba(63,193,201,.22)",
+              num: "06 — SECURITY",
+              title: "How Is Your Data Security Maintained?",
+              body: `
+              <p>The Service Provider is committed to safeguarding the confidentiality of your information. Application data is stored locally on your device and can be protected with a <strong style="color:var(--text)">6-digit PIN</strong> and <strong style="color:var(--text)">biometric authentication</strong> (fingerprint / Face ID) available within the Application.</p>
+              <p>Please be aware that no method of electronic storage is 100% secure. We encourage you to use the available backup feature to protect your data.</p>
+              <div class="highlight-box hb-teal"><span class="hb-icon">🔒</span><p>Enable the <strong>PIN Lock</strong> and <strong>Biometric</strong> features in the Application Settings for an additional layer of security on your financial data.</p></div>`,
+            },
+            {
+              id: "s7",
+              icon: "🔄",
+              iconBg: "var(--gold-lo)",
+              iconBorder: "rgba(245,200,66,.22)",
+              num: "07 — CHANGES",
+              title: "What If This Policy Changes?",
+              body: `
+              <p>This Privacy Policy may be updated from time to time. The Service Provider will notify you of any changes by <strong style="color:var(--text)">updating this page</strong>. You are advised to consult this Privacy Policy regularly for any changes.</p>
+              <div class="date-strip"><span>📅</span><span>This Privacy Policy is effective as of <strong>March 20, 2026</strong></span></div>`,
+            },
+            {
+              id: "s8",
+              icon: "✍️",
+              iconBg: "var(--accent-lo)",
+              iconBorder: "var(--accent-md)",
+              num: "08 — YOUR CONSENT",
+              title: "Your Consent",
+              body: `
+              <p>By using the Application, you are consenting to the processing of your information as set forth in this Privacy Policy now and as amended by us.</p>
+              <div class="highlight-box hb-accent"><span class="hb-icon">📋</span><p>If you do not agree to this policy, please discontinue use of the Application and uninstall it from your device.</p></div>`,
+            },
+            {
+              id: "s9",
+              icon: "💬",
+              iconBg: "var(--green-lo)",
+              iconBorder: "rgba(61,214,140,.22)",
+              num: "09 — CONTACT US",
+              title: "Contact Us",
+              body: `
+              <p>If you have any questions regarding privacy while using the Application, please contact the Service Provider via:</p>
+              <div class="contact-card">
+                <div class="contact-avatar">🏢</div>
+                <div>
+                  <div class="contact-name">SariLab Studio</div>
+                  <a href="mailto:sudiartack69@gmail.com" class="contact-email"><span>✉️</span>sudiartack69@gmail.com</a>
+                </div>
+              </div>`,
+            },
+          ],
+        },
+      };
+
+      // ═══════════════════════════════════════════════════════════════
+      // Render Engine
+      // ═══════════════════════════════════════════════════════════════
+      let currentLang = "id";
+
+      function buildTOC(lang) {
+        const d = content[lang];
+        document.getElementById("tocTitle").textContent = d.tocTitle;
+        const ol = document.getElementById("tocList");
+        ol.innerHTML = d.sections
+          .map((s, i) => {
+            const num = String(i + 1).padStart(2, "0") + ".";
+            return `<li><a href="#${s.id}"><span class="toc-num">${num}</span>${s.title}</a></li>`;
+          })
+          .join("");
+      }
+
+      function buildSections(lang) {
+        const container = document.getElementById("sectionsContainer");
+        container.innerHTML = content[lang].sections
+          .map(
+            (s, i) => `
+        <div class="section" id="${s.id}-wrap" style="animation-delay:${i * 0.04}s">
+          <span class="section-anchor" id="${s.id}"></span>
+          <div class="section-header">
+            <div class="section-icon" style="background:${s.iconBg};border:1px solid ${s.iconBorder}">${s.icon}</div>
+            <div>
+              <span class="section-num">${s.num}</span>
+              <h2 class="section-title">${s.title}</h2>
+            </div>
+          </div>
+          <div class="section-body">${s.body}</div>
+        </div>
+      `,
+          )
+          .join("");
+
+        // Re-observe sections for scroll reveal
+        observeSections();
+      }
+
+      function observeSections() {
+        const sections = document.querySelectorAll(".section");
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("visible");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.06, rootMargin: "0px 0px -30px 0px" },
+        );
+        sections.forEach((s) => io.observe(s));
+      }
+
+      function render(lang) {
+        const d = content[lang];
+
+        // Intro
+        document.getElementById("introText").innerHTML = d.intro;
+
+        // TOC
+        buildTOC(lang);
+
+        // Sections
+        buildSections(lang);
+
+        // Footer
+        document.getElementById("footerSub").innerHTML = d.footerSub;
+        document.getElementById("footerRight").innerHTML = d.footerRight;
+
+        // Page title & lang attr
+        document.title =
+          lang === "id"
+            ? "Kebijakan Privasi – Finara Pengelola Keuangan"
+            : "Privacy Policy – Finara Personal Finance";
+        document.documentElement.lang = lang;
+      }
+
+      // ═══════════════════════════════════════════════════════════════
+      // Language Switch
+      // ═══════════════════════════════════════════════════════════════
+      const fadables = () =>
+        document.querySelectorAll(".lang-fade, #sectionsContainer");
+
+      function setLang(lang) {
+        if (lang === currentLang) return;
+        currentLang = lang;
+
+        // Toggle button states
+        document
+          .getElementById("btnID")
+          .classList.toggle("active", lang === "id");
+        document
+          .getElementById("btnEN")
+          .classList.toggle("active", lang === "en");
+        document
+          .getElementById("langToggle")
+          .classList.toggle("en", lang === "en");
+
+        // Fade out
+        fadables().forEach((el) => el.classList.add("switching"));
+
+        setTimeout(() => {
+          render(lang);
+          // Fade in
+          fadables().forEach((el) => el.classList.remove("switching"));
+        }, 190);
+      }
+
+      // ═══════════════════════════════════════════════════════════════
+      // Init
+      // ═══════════════════════════════════════════════════════════════
+      render("id");
+
+      // ── Back to top
+      const btt = document.getElementById("btt");
+      window.addEventListener("scroll", () => {
+        btt.classList.toggle("show", window.scrollY > 320);
+      });
+    </script>
+  </body>
+</html>
