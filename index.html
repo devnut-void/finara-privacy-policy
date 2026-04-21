@@ -732,10 +732,7 @@
       <header class="hero lang-fade" id="heroSection">
         <div class="hero-eyebrow">
           <span class="hero-eyebrow-dot"></span>
-          <span data-id="eyebrow">Dokumen Resmi · Kebijakan Privasi</span>
-          <span data-en="eyebrow" style="display: none"
-            >Official Document · Privacy Policy</span
-          >
+          <span id="heroEyebrow">Dokumen Resmi · Kebijakan Privasi</span>
         </div>
 
         <div class="hero-app-row">
@@ -749,28 +746,25 @@
           </div>
           <div>
             <div class="hero-app-name">Finara</div>
-            <div class="hero-app-tagline">PENGELOLA KEUANGAN</div>
+            <div class="hero-app-tagline" id="heroTagline">PENGELOLA KEUANGAN</div>
           </div>
         </div>
 
         <h1 class="hero-title">
-          <span data-id="heroTitle">Kebijakan<br /><em>Privasi</em></span>
-          <span data-en="heroTitle" style="display: none"
-            >Privacy<br /><em>Policy</em></span
-          >
+          <span id="heroTitleInner">Kebijakan<br /><em>Privasi</em></span>
         </h1>
 
         <div class="hero-meta">
           <span class="meta-pill"
             ><span class="meta-pill-dot" style="background: var(--green)"></span
-            ><span data-t="effective">Berlaku: 20 Maret 2026</span></span
+            ><span id="metaEffective">Berlaku: 20 Maret 2026</span></span
           >
           <span class="meta-pill"
             ><span
               class="meta-pill-dot"
               style="background: var(--accent)"
             ></span
-            ><span data-t="lang-badge">Bahasa Indonesia + English</span></span
+            ><span id="metaLang">Bahasa Indonesia + English</span></span
           >
           <span class="meta-pill"
             ><span class="meta-pill-dot" style="background: var(--gold)"></span
@@ -795,7 +789,7 @@
       </nav>
 
       <!-- ── Sections ─────────────────────────────────────────────── -->
-      <div id="sectionsContainer"></div>
+      <div id="sectionsContainer" class="lang-fade"></div>
 
       <!-- ── Footer ───────────────────────────────────────────────── -->
       <footer class="footer lang-fade" id="footerSection">
@@ -809,7 +803,7 @@
             />
           </div>
           <div>
-            <div class="footer-name">Finara – Pengelola Keuangan</div>
+            <div class="footer-name" id="footerName">Finara – Pengelola Keuangan</div>
             <div class="footer-sub" id="footerSub">
               © 2026 SariLab Studio · Seluruh hak dilindungi
             </div>
@@ -829,6 +823,12 @@
       // ═══════════════════════════════════════════════════════════════
       const content = {
         id: {
+          heroTagline: "PENGELOLA KEUANGAN",
+          eyebrow: "Dokumen Resmi · Kebijakan Privasi",
+          heroTitle: "Kebijakan<br /><em>Privasi</em>",
+          metaEffective: "Berlaku: 20 Maret 2026",
+          metaLang: "Bahasa Indonesia + English",
+          footerName: "Finara – Pengelola Keuangan",
           intro: `Kebijakan Privasi ini berlaku untuk aplikasi <strong style="color:var(--text)">Finara – Pengelola Keuangan</strong> (selanjutnya disebut "Aplikasi") untuk perangkat seluler, yang dibuat oleh <strong style="color:var(--text)">SariLab Studio</strong> (selanjutnya disebut "Penyedia Layanan") sebagai layanan yang didukung iklan. Layanan ini disediakan sebagaimana adanya ("AS IS").`,
           tocTitle: "Daftar Isi",
           footerSub: "© 2026 SariLab Studio · Seluruh hak dilindungi",
@@ -844,7 +844,8 @@
               body: `
               <p>Aplikasi <strong style="color:var(--text)">tidak mengumpulkan informasi pribadi apa pun</strong> saat Anda mengunduh dan menggunakannya. Registrasi tidak diperlukan untuk menggunakan Aplikasi.</p>
               <p>Semua data yang terkait dengan pengelolaan keuangan Anda — termasuk transaksi pemasukan, pengeluaran, dompet (wallet), anggaran (budget), serta kategori — disimpan secara lokal di perangkat Anda dan <strong style="color:var(--text)">tidak dikirimkan ke server Penyedia Layanan</strong>.</p>
-              <div class="highlight-box hb-green"><span class="hb-icon">✅</span><p>Data keuangan Anda sepenuhnya berada di bawah kendali Anda dan hanya tersimpan di perangkat lokal. Penyedia Layanan tidak memiliki akses ke data tersebut.</p></div>`,
+              <p>Aplikasi menyediakan fitur <strong style="color:var(--text)">backup dan pemulihan data melalui Google Drive</strong>. Ketika Anda menggunakan fitur ini, Aplikasi akan meminta izin akses ke akun Google Drive Anda untuk menyimpan dan membaca file backup. Data backup hanya tersimpan di akun Google Drive pribadi Anda dan <strong style="color:var(--text)">tidak dapat diakses oleh Penyedia Layanan</strong>.</p>
+              <div class="highlight-box hb-green"><span class="hb-icon">✅</span><p>Data keuangan Anda sepenuhnya berada di bawah kendali Anda — tersimpan di perangkat lokal maupun di Google Drive pribadi Anda. Penyedia Layanan tidak memiliki akses ke data tersebut.</p></div>`,
             },
             {
               id: "s2",
@@ -866,8 +867,10 @@
               title: "Apakah Pihak Ketiga Memiliki Akses ke Data Anda?",
               body: `
               <p>Karena Aplikasi tidak mengumpulkan informasi pribadi apa pun, <strong style="color:var(--text)">tidak ada data pribadi yang dibagikan kepada pihak ketiga</strong>.</p>
-              <p>Namun demikian, Aplikasi mungkin menggunakan layanan pihak ketiga seperti <strong style="color:var(--text)">Google AdMob</strong> untuk menampilkan iklan. Layanan iklan tersebut dapat mengumpulkan informasi yang tidak dapat diidentifikasi secara pribadi guna menyajikan iklan yang relevan.</p>
-              <div class="highlight-box hb-gold"><span class="hb-icon">ℹ️</span><p>Penggunaan Google AdMob tunduk pada <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">Kebijakan Privasi Google</a>. Informasi yang dikumpulkan AdMob bersifat anonim dan tidak dapat digunakan untuk mengidentifikasi Anda secara pribadi.</p></div>`,
+              <p>Namun demikian, Aplikasi menggunakan layanan pihak ketiga berikut:</p>
+              <p><strong style="color:var(--text)">Google Drive</strong> — Aplikasi menggunakan Google Drive API untuk fitur backup dan pemulihan data. Ketika Anda mengaktifkan fitur ini, Aplikasi akan meminta izin OAuth ke akun Google Anda untuk membuat dan membaca file backup di Google Drive pribadi Anda. Akses ini tunduk pada <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">Kebijakan Privasi Google</a> dan hanya digunakan untuk tujuan backup data Anda.</p>
+              <p><strong style="color:var(--text)">Google AdMob</strong> — Aplikasi mungkin menggunakan layanan Google AdMob untuk menampilkan iklan. Layanan iklan tersebut dapat mengumpulkan informasi yang tidak dapat diidentifikasi secara pribadi guna menyajikan iklan yang relevan.</p>
+              <div class="highlight-box hb-gold"><span class="hb-icon">ℹ️</span><p>Penggunaan Google Drive dan Google AdMob tunduk pada <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">Kebijakan Privasi Google</a>. Penyedia Layanan tidak menyimpan, membaca, atau mengakses konten Google Drive Anda selain file backup yang dibuat oleh Aplikasi.</p></div>`,
             },
             {
               id: "s4",
@@ -902,8 +905,9 @@
               title: "Bagaimana Keamanan Data Anda Dijaga?",
               body: `
               <p>Penyedia Layanan peduli terhadap penjagaan kerahasiaan informasi Anda. Data Aplikasi disimpan secara lokal dan dapat dilindungi dengan fitur <strong style="color:var(--text)">PIN 6 digit</strong> serta <strong style="color:var(--text)">autentikasi biometrik</strong> (sidik jari / Face ID) yang tersedia di dalam Aplikasi.</p>
-              <p>Harap diperhatikan bahwa tidak ada metode penyimpanan elektronik yang 100% aman. Kami mendorong Anda untuk menggunakan fitur backup yang tersedia.</p>
-              <div class="highlight-box hb-teal"><span class="hb-icon">🔒</span><p>Aktifkan fitur <strong>Kunci PIN</strong> dan <strong>Biometrik</strong> di menu Pengaturan Aplikasi untuk lapisan keamanan tambahan pada data keuangan Anda.</p></div>`,
+              <p>Untuk perlindungan data jangka panjang, Aplikasi menyediakan fitur <strong style="color:var(--text)">backup ke Google Drive</strong>. File backup dienkripsi dan disimpan di akun Google Drive pribadi Anda. Pastikan akun Google Anda dilindungi dengan kata sandi yang kuat dan verifikasi dua langkah (2FA).</p>
+              <p>Harap diperhatikan bahwa tidak ada metode penyimpanan elektronik yang 100% aman. Kami mendorong Anda untuk menggunakan fitur backup secara rutin untuk melindungi data Anda.</p>
+              <div class="highlight-box hb-teal"><span class="hb-icon">🔒</span><p>Aktifkan fitur <strong>Kunci PIN</strong> dan <strong>Biometrik</strong> di menu Pengaturan Aplikasi, serta lakukan <strong>backup rutin ke Google Drive</strong> untuk perlindungan berlapis pada data keuangan Anda.</p></div>`,
             },
             {
               id: "s7",
@@ -948,6 +952,12 @@
         },
 
         en: {
+          heroTagline: "PERSONAL FINANCE",
+          eyebrow: "Official Document · Privacy Policy",
+          heroTitle: "Privacy<br /><em>Policy</em>",
+          metaEffective: "Effective: 20 March 2026",
+          metaLang: "Bahasa Indonesia + English",
+          footerName: "Finara – Personal Finance",
           intro: `This Privacy Policy applies to the <strong style="color:var(--text)">Finara – Personal Finance Manager</strong> app (referred to as "Application") for mobile devices, created by <strong style="color:var(--text)">SariLab Studio</strong> (referred to as "Service Provider") as an Ad Supported service. This service is provided "AS IS".`,
           tocTitle: "Table of Contents",
           footerSub: "© 2026 SariLab Studio · All rights reserved",
@@ -964,7 +974,8 @@
               body: `
               <p>The Application does <strong style="color:var(--text)">not obtain any personal information</strong> when you download and use it. Registration is not required to use the Application.</p>
               <p>All data related to your financial management — including income and expense transactions, wallets, budgets, and categories — is stored locally on your device and is <strong style="color:var(--text)">not transmitted to the Service Provider's servers</strong>.</p>
-              <div class="highlight-box hb-green"><span class="hb-icon">✅</span><p>Your financial data is entirely under your control and stored only on your local device. The Service Provider has no access to this data.</p></div>`,
+              <p>The Application provides a <strong style="color:var(--text)">data backup and restore feature via Google Drive</strong>. When you use this feature, the Application will request permission to access your Google Drive account to store and read backup files. Backup data is stored exclusively in your personal Google Drive account and <strong style="color:var(--text)">cannot be accessed by the Service Provider</strong>.</p>
+              <div class="highlight-box hb-green"><span class="hb-icon">✅</span><p>Your financial data is entirely under your control — stored on your local device and/or in your personal Google Drive. The Service Provider has no access to this data.</p></div>`,
             },
             {
               id: "s2",
@@ -988,8 +999,10 @@
                 "Do Third Parties See or Have Access to Information Obtained by the Application?",
               body: `
               <p>Since the Application does not collect any personal information, <strong style="color:var(--text)">no personal data is shared with third parties</strong>.</p>
-              <p>However, the Application may use third-party services such as <strong style="color:var(--text)">Google AdMob</strong> for advertisements, which may collect non-identifiable information to provide relevant ads.</p>
-              <div class="highlight-box hb-gold"><span class="hb-icon">ℹ️</span><p>Use of Google AdMob is subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">Google's Privacy Policy</a>. Information collected by AdMob is anonymous and cannot be used to personally identify you.</p></div>`,
+              <p>However, the Application uses the following third-party services:</p>
+              <p><strong style="color:var(--text)">Google Drive</strong> — The Application uses the Google Drive API for its data backup and restore feature. When you enable this feature, the Application will request OAuth permission to your Google account to create and read backup files in your personal Google Drive. This access is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">Google's Privacy Policy</a> and is used solely for the purpose of backing up your data.</p>
+              <p><strong style="color:var(--text)">Google AdMob</strong> — The Application may use Google AdMob for advertisements, which may collect non-identifiable information to provide relevant ads.</p>
+              <div class="highlight-box hb-gold"><span class="hb-icon">ℹ️</span><p>Use of Google Drive and Google AdMob is subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">Google's Privacy Policy</a>. The Service Provider does not store, read, or access your Google Drive content beyond the backup files created by the Application.</p></div>`,
             },
             {
               id: "s4",
@@ -1024,8 +1037,9 @@
               title: "How Is Your Data Security Maintained?",
               body: `
               <p>The Service Provider is committed to safeguarding the confidentiality of your information. Application data is stored locally on your device and can be protected with a <strong style="color:var(--text)">6-digit PIN</strong> and <strong style="color:var(--text)">biometric authentication</strong> (fingerprint / Face ID) available within the Application.</p>
-              <p>Please be aware that no method of electronic storage is 100% secure. We encourage you to use the available backup feature to protect your data.</p>
-              <div class="highlight-box hb-teal"><span class="hb-icon">🔒</span><p>Enable the <strong>PIN Lock</strong> and <strong>Biometric</strong> features in the Application Settings for an additional layer of security on your financial data.</p></div>`,
+              <p>For long-term data protection, the Application provides a <strong style="color:var(--text)">Google Drive backup feature</strong>. Backup files are stored in your personal Google Drive account. We strongly recommend securing your Google account with a strong password and two-factor authentication (2FA).</p>
+              <p>Please be aware that no method of electronic storage is 100% secure. We encourage you to use the backup feature regularly to protect your data.</p>
+              <div class="highlight-box hb-teal"><span class="hb-icon">🔒</span><p>Enable the <strong>PIN Lock</strong> and <strong>Biometric</strong> features in the Application Settings, and perform <strong>regular Google Drive backups</strong> for layered protection of your financial data.</p></div>`,
             },
             {
               id: "s7",
@@ -1130,6 +1144,14 @@
       function render(lang) {
         const d = content[lang];
 
+        // Hero static elements
+        document.getElementById("heroTagline").textContent = d.heroTagline;
+        document.getElementById("heroEyebrow").textContent = d.eyebrow;
+        document.getElementById("heroTitleInner").innerHTML = d.heroTitle;
+        document.getElementById("metaEffective").textContent = d.metaEffective;
+        document.getElementById("metaLang").textContent = d.metaLang;
+        document.getElementById("footerName").textContent = d.footerName;
+
         // Intro
         document.getElementById("introText").innerHTML = d.intro;
 
@@ -1155,7 +1177,7 @@
       // Language Switch
       // ═══════════════════════════════════════════════════════════════
       const fadables = () =>
-        document.querySelectorAll(".lang-fade, #sectionsContainer");
+        document.querySelectorAll(".lang-fade");
 
       function setLang(lang) {
         if (lang === currentLang) return;
